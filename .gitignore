@@ -1,0 +1,5 @@
+# MkDocs build output
+site/
+
+# Claude Code local settings
+.claude/settings.local.json

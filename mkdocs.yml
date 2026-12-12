@@ -1,0 +1,91 @@
+site_name: conventions
+site_url: https://goessl.github.io/conventions/
+site_author: Sebastian Gössl
+site_description: Conventions for code, project setup & tools.
+
+repo_name: goessl/conventions
+repo_url: https://github.com/goessl/conventions
+
+copyright: Copyright &copy; 2026 Sebastian Gössl
+
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to system preference
+
+plugins:
+  - search
+  - offline
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/goessl/
+      name: goessl on Github
+    - icon: fontawesome/brands/instagram
+      link: https://instagram.com/lordgoessl/
+      name: lordgoessl on Instagram
+
+markdown_extensions:
+  - admonition
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - General:
+    - general/formatting.md
+    - general/comments.md
+    - general/naming.md
+    - general/writing.md
+    - general/files.md
+  - Project:
+    - project/repository.md
+    - project/git.md
+  - Languages:
+    - Java:
+      - languages/java/index.md
+      - languages/java/netbeans.md
+      - languages/java/swing.md
+    - Python:
+      - languages/python/index.md
+      - languages/python/packaging.md
+      - languages/python/docstrings.md
+    - languages/c-cpp.md
+    - languages/latex.md
+    - languages/markdown.md
+  - Tools:
+    - tools/mkdocs.md
+    - tools/software.md
+    - tools/commands.md
+  - templates.md
+  - open-decisions.md
+  - prompts.md
