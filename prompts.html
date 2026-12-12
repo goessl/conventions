@@ -1,0 +1,1769 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Conventions for code, project setup & tools.">
+      
+      
+        <meta name="author" content="Sebastian Gössl">
+      
+      
+        <link rel="canonical" href="https://goessl.github.io/conventions/prompts.html">
+      
+      
+        <link rel="prev" href="open-decisions.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Prompts - conventions</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#prompts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="conventions" class="md-header__button md-logo" aria-label="conventions" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            conventions
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Prompts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/goessl/conventions" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    goessl/conventions
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="conventions" class="md-nav__button md-logo" aria-label="conventions" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    conventions
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/goessl/conventions" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    goessl/conventions
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    General
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="general/formatting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="general/comments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="general/naming.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="general/writing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="general/files.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="project/repository.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="project/git.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Languages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Languages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="languages/java/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="languages/java/netbeans.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NetBeans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="languages/java/swing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="languages/python/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="languages/python/packaging.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="languages/python/docstrings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docstrings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="languages/c-cpp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C/C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="languages/latex.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LaTeX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="languages/markdown.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Markdown
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tools/mkdocs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tools/software.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tools/commands.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="templates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="open-decisions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompts
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="prompts.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#request-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request 0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response 0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#request-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request 0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response 0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="prompts">Prompts</h1>
+<h2 id="request-0">Request 0</h2>
+<div class="highlight"><pre><span></span><code>I want to create a documentation for all my conventions. Primarily for coding, but also software &amp; project setup. This includes:
+
+* Coding
+   * white spaces, line breaks, ...
+
+* C/C++
+   * CodeBlocks
+* Java
+   * Netbeans
+* Python
+   * mkdocs
+* Latex
+* ...
+
+At the absolute end of this project I maybe even want to have linters for everything such that all rules can be checked and corrected automatically.
+
+Documentation now for the beginning will probably just be a mkdocs site where everything should be written down.
+
+Start going through my projects I&#39;ve given you and try to analyse my style and summarise it here in the chat. Propose a good structure.
+
+First few ideas:
+
+* Java
+   * always version 8
+   * Netbeans
+      * Project with existing sources
+      * src &amp; test folder
+      * main package with project name
+      * project &amp; classes start captialised, packages lower case, methods camel case
+* C/C++
+   * C++20 standard
+* Python
+   * CPython
+   * mkdocs
+      * material
+* Markdown &amp; Latex
+
+
+Like in my labor package at the end I also want to have ready to use snippets, or like in my templates package perfectly set up templates.
+
+Also useful software and commands. Main priority is best practise and Jellybean use.
+</code></pre></div>
+<hr />
+<h2 id="response-0">Response 0</h2>
+<div class="highlight"><pre><span></span><code>I&#39;m working through your Java projects (BetterSwing and Genealogy) and measuring formatting patterns. The Python libraries, labor and challenge-question are next, then the summary.
+
+Java is done; now reading your Python templates and libraries (linalg, vector) to pin down the Python style.
+
+Almost done reading. Last checks: LaTeX example, commit message style across repos, and any linter configs.
+
+I&#39;ve gone through all seven projects: about 60 Java files, 100 Python files, the copier templates, the LaTeX template and the mkdocs sites. I counted patterns rather than eyeballing them. There was no C/C++ project to look at except the C file in your Python extension template, so the C++/CodeBlocks section has nothing to go on yet. I read &quot;Jellybean use&quot; as &quot;easy everyday use&quot;; tell me if you meant something else.
+
+# Your style
+
+## Across all languages
+These habits show up in Java, Python, C and LaTeX alike, so they belong on one shared page.
+
+- **Indentation:** 4 spaces, never tabs, UTF-8, no byte-order mark.
+- **Three blank lines between sections** (imports, constants, fields, constructors, methods; LaTeX sections too). One blank line between related functions, two between groups of functions. This is your most distinctive habit.
+- **Comments have no space after the marker:** `//comment`, `#comment`, `%comment`. They&#39;re short, mostly lowercase, and often act as headings: `#creation`, `//ListModel`, `%tables`. The few `// Comment` lines are NetBeans-generated or written by Claude.
+- **No space after control keywords:** `if(`, `for(`, `catch(`, `switch(`. That&#39;s 148 to 0 in Java, and the C template does the same. Casts are tight too: `(Graphics2D)g`.
+- **Operator spacing follows precedence:** tight inside, spaced at the top level. For example `M*(M-1)*N//2`, `height&gt;0 &amp;&amp; width&gt;0`, `0&lt;=vi&lt;1`, but `L.ndim != 2`. PEP 8 explicitly allows this.
+- **Blank lines keep their indentation whitespace** (the NetBeans default): about 60% of blank lines in Java, about 45% in Python. Every linter flags this.
+- **Line length:** you aim for about 80 characters but often go over (longest line in Java is 222, in Python 237).
+- **Continuation lines are indented 8 spaces** in both Java and Python, e.g. `\` and then `        -&gt; ReturnType` on the next line.
+- **Line endings are mixed** (CRLF and LF). The files Claude wrote are LF. Every repo has `.gitattributes` with `* text=auto`.
+- **Spelling and prose:** British spelling (visualisation, sanitise, parallelised), and `&amp;` instead of &quot;and&quot;.
+- **AI-written code is marked:** `#fully written by Claude`, `#appended by Claude`, `//thx Claude`. I&#39;ve saved this so I&#39;ll mark my own code the same way.
+- **Commented-out reference code:** the readable version sits above the optimised line, e.g. `#L[i+1:, i] = A[i+1:, i] / A[i, i]`.
+- **README skeleton:** title, one-line description, code example, Installation, Usage (link to the docs site), Roadmap as a checkbox list ending in &quot;Ballin&quot;, then the full MIT licence. The licence is always MIT with `Copyright (c) YEAR-YEAR Name`.
+
+## Java (BetterSwing, Genealogy)
+- **Version and project type:** Java 8 (`javac.source=1.8`, OpenJDK 8.0.342). NetBeans Ant project &quot;with existing sources&quot; with `src/`, `test/`, and `lib/` holding JUnit 4.13.2 and Hamcrest 1.3. Your own libraries are linked as NetBeans project references.
+- **Packages:** the main package is the lowercase project name; sub-packages are grouped by feature (`collections`, `images`, `person`).
+- **`final` everywhere:** parameters, local variables, lambda parameters (`(final T row) -&gt;`), catch parameters, for-each variables, try-with-resources.
+- **Unchecked exceptions are declared:** `throws NullPointerException, IllegalArgumentException` acts as documentation, backed by `Objects.requireNonNull`.
+- **Class order:** fields, then constructors, then static factories, then getters/setters, then behaviour, then private helpers and overrides. Each group is separated by three blank lines.
+- **Long parameter lists:** one parameter per line, 8-space indent, `)` on the last parameter line, `throws` on its own line. In long calls the closing `)` gets its own line.
+- **`this.`** only where needed to disambiguate. Immutable data classes use one-line getters.
+- **Swing GUI-builder naming:** type prefix plus purpose: `btAdd`, `cbEnabled`, `tfUrl`, `lForename`, `pControls`, `spMain`, `tMain`, `mFile`, `mbMenuBar`, `miPersonAdd`. Event handlers are `onXxx`.
+- **Tests:** `TestXxx` classes with their own `main()` that open a GUI to test by hand. JUnit is set up but hardly used.
+- **Inconsistencies to settle:**
+  - the ternary `?` sometimes ends a line and sometimes starts the next one;
+  - there is almost no Javadoc;
+  - the two `.gitignore` files are different (one is NetBeans&#39;, the other GitHub&#39;s Java one);
+  - `.claude/settings.local.json` isn&#39;t in `.gitignore`.
+
+## Python (vector, linalg, challenge-question, templates)
+- **Python version:** CPython, `&gt;=3.12` in the templates and `&gt;=3.14` in linalg. You use `def f[T](...)`, `X|None` and the walrus operator.
+- **Packaging:** only `pyproject.toml`. hatchling for pure Python, setuptools with the limited API for C extensions. Versions start at 0.9; licence fields follow PEP 639; tests are in the optional `test = [&quot;pytest&quot;]` group; installed from GitHub with `pip install git+…`.
+- **Layout:** flat (no `src/`): `pkg/`, `tests/test_&lt;module&gt;.py`, `docs/`, `py.typed`. Your copier templates have three variants: module, package and extension. Extensions use a C module plus a pure-Python fallback that raises an `ImportWarning`.
+- **Module layout:** docstring, imports, then an `__all__` tuple with one function family per line, then the code, each separated by three blank lines. `__init__.py` holds the docstring with an example plus `from .x import *`.
+- **Strings:** single quotes; docstrings in `&quot;&quot;&quot;`, or `r&quot;&quot;&quot;` when they contain backslashes.
+- **Type hints:** the newer code writes `a: T`, the older code `a:T`. Never a space inside generics or unions (`dict[str,int]`, `Callable|None`). Defaults are written `n: int=1`.
+- **Docstrings:** numpy style. The summary starts with an imperative (&quot;Return …&quot;), followed by a `$$` LaTeX block. Custom sections: Complexity, See also (cross-reference links) and References (`- [Wikipedia - Title](url)`). Custom CSS turns them into styled boxes on the docs site. You already wrote these rules down in `vector/dense/__init__.py`; that can seed a page of the new site.
+- **Naming:** function families share a prefix: `vec`, `veci` (in-place), `vecl` (lazy), `vecs` (sparse), `ten`. Helper functions follow `&lt;f&gt;_sanitise/_cost/_announce`. Single capital letters for matrices are fine.
+- **mkdocs setup:**
+  - material theme with auto/dark/light toggle and `navigation.footer`;
+  - mkdocstrings with numpy docstrings and members in source order;
+  - arithmatex with MathJax 3, admonitions, superfences, task lists;
+  - deployed to `gh-pages`;
+  - built with `python -m mkdocs build --clean --strict`.
+- **Linters:** none configured (linalg only has a stray `.ruff_cache`). Moving to Zensical is already on your roadmap.
+
+## C (only the extension template)
+Close to CPython&#39;s own C style (PEP 7): return type on its own line, function brace on the next line, `if(`, `//sentinel`, designated initialisers.
+
+## LaTeX (labor) and Markdown
+- **Preamble:** kept in a `.sty` package. Packages are grouped under `%category` comments, each with an aligned `%why, URL` comment. Three blank lines between sections.
+- **Labels:** prefixed `eq:`, `fig:`, `tab:`. Figures and tables use `[H]`, with `\caption` before `\label`.
+- **Units and numbers:** siunitx `\qty`/`\unit`/`\num` with German locale; `\SI` is deprecated. Equations use `equation`, `gather` or `align`; repeated equations use `\tag{\ref{…}}`. Math columns `L C R`.
+- **Content rules:** rounding rules, names as `Lastname, Firstname` without titles, semesters as `23WS`, SI brochure ahead of ÖNORM.
+- **Markdown:** indented `$$` blocks; `aligned` with a `&amp;&amp;\mid` column for the reasoning of each step; `??? note &quot;Proof&quot;`; snake_case file names.
+- **Git:** `main` plus `gh-pages`. Commit messages are mostly short lists of what changed; there&#39;s no convention yet.
+
+# Where your style and best practice conflict
+These are the decisions that decide which linters are possible.
+
+1. **Python formatter.** `ruff format`/black would turn `M*(M-1)*N//2` into `M * (M - 1) * N // 2` and `A[i+1:, i]` into `A[i + 1 :, i]`, which is bad for math code. **Recommendation:** use ruff as a linter only (`ruff check` with a chosen rule set), keep the precedence spacing, and don&#39;t use its formatter.
+2. **Three blank lines.** ruff (E303) and google-java-format allow at most two. clang-format (`MaxEmptyLinesToKeep: 3`) and the NetBeans formatter can keep three. **Recommendation:** keep three, and ignore E303 in ruff.
+3. **`#comment` vs `# comment`.** Every style guide asks for the space (PEP 8, Google, CPython). **Recommendation:** switch. It&#39;s the cheapest change, and ruff can fix it automatically.
+4. **Whitespace on blank lines.** **Recommendation:** drop it. One `.editorconfig` setting removes it everywhere.
+5. **Line endings.** **Recommendation:** LF everywhere, using `.editorconfig` and `* text=auto eol=lf`.
+6. **Java 8.** It rules out `var`, records, switch expressions and text blocks. **Recommendation:** keep 8 only if you need old runtimes; otherwise use the current LTS.
+7. **Ant with jars in `lib/` vs Maven.** NetBeans supports both; Maven is the standard and would let Checkstyle run in the build. Your call.
+8. **`throws` for unchecked exceptions.** The usual practice is to document them with Javadoc `@throws` instead. Minor.
+9. **Flat layout vs `src/` layout.** PyPA recommends `src/` so tests can&#39;t import the local folder by accident. Minor.
+
+# Proposed structure
+Rules, snippets, templates and linter configs live in one repo. The real config files are pulled into the docs (with `pymdownx.snippets`), so the docs and the configs can&#39;t drift apart.
+
+```text
+conventions/
+├── mkdocs.yml                    # same material setup as your libraries
+├── configs/                      # the source of truth; docs include these files
+│   ├── .editorconfig  .gitattributes  .gitignore-*
+│   ├── ruff.toml  checkstyle.xml  netbeans-formatting.zip
+│   ├── .clang-format  .clang-tidy  latexindent.yaml  .markdownlint.yaml
+└── docs/
+    ├── index.md                  # principles, how rules are written (rule, good/bad example, why, enforced by)
+    ├── general/                  # the cross-language page above, plus:
+    │   ├── formatting.md  naming.md  comments.md  documentation.md
+    │   ├── files.md              # encoding, line endings, editorconfig
+    │   └── ai.md                 # marking Claude code, CLAUDE.md
+    ├── project/
+    │   ├── repository.md         # layout, README skeleton, LICENSE, roadmap
+    │   ├── git.md                # branches, commit messages, gh-pages
+    │   └── versioning.md
+    ├── languages/
+    │   ├── java/        index.md  netbeans.md  swing.md  testing.md
+    │   ├── python/      index.md  packaging.md  docstrings.md  testing.md  c-extensions.md
+    │   ├── c-cpp/       index.md  codeblocks.md
+    │   ├── latex/       index.md  units-and-numbers.md  figures-and-tables.md
+    │   └── markdown/    index.md  math.md
+    ├── tools/           mkdocs.md  software.md  commands.md
+    ├── snippets/        # copy-paste blocks per language, like the labor README
+    ├── templates.md     # how to use the copier templates
+    └── linting.md       # status table: rule → tool → done?
+```
+
+Two further suggestions:
+- **Extend your copier `templates` repo** with `java-netbeans`, `cpp-codeblocks` and `latex-report` instead of starting a second template system.
+- **Order of work:** general/formatting first, then Python (most material), Java, LaTeX/Markdown, and C++ once you point me at a CodeBlocks project. Linter configs come last, once the rules are fixed.
+
+Should I set up the mkdocs site with this structure and fill in the general, Python and Java pages from these findings?
+</code></pre></div>
+<hr />
+<h2 id="request-1">Request 1</h2>
+<div class="highlight"><pre><span></span><code>* templates will later probably be swallowed by this project.
+* yeah, first just a human readable version to get an overview, to find out rules, to structure them and basically condense my style
+</code></pre></div>
+<hr />
+<h2 id="response-1">Response 1</h2>
+<div class="highlight"><pre><span></span><code>General pages are written (formatting, comments, naming, writing, files). Now the project pages, then Python and Java.
+
+Most pages are written. Now the open-decisions page, where each conflict between your projects or with best practice gets my recommendation. Then a strict build to check everything.
+
+Strict build passes with no warnings. Quick visual check of a few pages in the browser pane.
+
+The site renders correctly. One last check: making sure no code block inside another code block broke on any page.
+
+I&#39;ve set up the conventions site as a first readable draft. It builds with `python -m mkdocs build --clean --strict` without warnings, and a live preview is running in the browser pane at `http://localhost:8765/conventions/`.
+
+**How it&#39;s organised:**
+- **Rules:** each one is a short statement with a real example taken from your code, and nothing is enforced by a tool yet.
+- **Open decisions:** wherever your projects disagree with each other or with best practice, the page shows a box linking to [open-decisions.md](docs/open-decisions.md). That page lists 26 numbered decisions (D1–D26), each with what you do now, the usual practice, my recommendation, and a `**Decision:** open` line for you to fill in.
+- **Sections:**
+  - **General:** formatting, comments, naming, writing, files.
+  - **Project:** repository and README skeleton, Git.
+  - **Languages:** Java (code style, NetBeans setup, Swing naming), Python (code style, packaging, docstrings), C/C++, LaTeX, Markdown.
+  - **Tools:** MkDocs, software, commands.
+  - **Templates:** marked as to be merged into this project, as you said.
+
+**Not done yet:**
+- The C/C++ page only has what I could see in your C extension template; C++20 and Code::Blocks setup are still TODOs.
+- The software page has TODOs for things I couldn&#39;t find: your Python editor, the NetBeans version and a local LaTeX installation.
+
+**Two things you should know about:**
+- **Genealogy can&#39;t be fully rebuilt from Git.** Its `.gitignore` excludes all `*.jar` files, so JUnit in `lib/` is missing from a fresh copy. It also has build output (`build/`, `dist/`) and NetBeans&#39; private settings committed (D12).
+- **The README describes `\SI` as deprecated, but its own example still uses it.**
+
+The site is written in the style it documents (four spaces, `&amp;`, British spelling, the README skeleton ending in &quot;Ballin&quot;). The start page notes that I wrote this draft and that it still needs your review. I also added `.claude/launch.json` so the preview can start. The folder isn&#39;t a Git repository yet.
+
+Should we go through the open decisions together, starting with the formatting ones (D1–D6)? They affect almost every other page.
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="open-decisions.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Open decisions">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Open decisions
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Sebastian Gössl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/goessl/" target="_blank" rel="noopener" title="goessl on Github" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://instagram.com/lordgoessl/" target="_blank" rel="noopener" title="lordgoessl on Instagram" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.footer", "navigation.indexes", "navigation.sections"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
